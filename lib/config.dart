@@ -1,0 +1,33 @@
+/// Конфигурация боевого режима (Supabase + PIN-коды судей по КП).
+/// Пока URL пустой — приложение работает в локальном демо-режиме.
+class AppConfig {
+  static const String supabaseUrl = 'https://lhxliaumdfrhvjgfmgpc.supabase.co';
+  static const String supabaseAnonKey = 'sb_publishable_hPJSqzNw_TvCHBQYHzf1YA_9qom2mvi';
+
+  /// Версия сборки — показывается в шапке приложения.
+  /// Меняйте вместе с version в pubspec.yaml!
+  static const String appVersion = '1.4.0+5';
+  static const String buildTag = 'Связь • 26 КП • команды из базы';
+
+  /// Мастер-PIN главного судьи (доступ ко всем КП)
+  static const String masterJudgePin = '2025';
+
+  /// PIN-коды для судей конкретных обслуживаемых КП (ТОКЕ-2026):
+  /// PIN -> ID контрольного пункта
+  static const Map<String, int> cpPins = {
+    '1001': 1,  // СТАРТ Петрозаводск
+    '1003': 3,  // ЯЛГУБА
+    '1010': 10, // КИЖИ
+    '1012': 12, // ВОРОНИЙ ОСТРОВ
+    '1013': 13, // ПЕСЧАНОЕ
+    '1015': 15, // ПЯЛЬМА
+    '1016': 16, // ЧЁЛМУЖИ ДЕЛЬТА
+    '1018': 18, // ЧЁЛМУЖИ МЫС
+    '1021': 21, // ПИГМАТКА
+    '1023': 23, // МЕДВЕЖЬЕГОРСК
+    '1026': 26, // ФИНИШ ПОВЕНЕЦ
+  };
+
+  static bool get isOnlineEnabled =>
+      supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
+}
